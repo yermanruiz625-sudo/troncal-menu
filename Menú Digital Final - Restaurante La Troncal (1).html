@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurante La Troncal — Menú del Día</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuentes Inter y Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            surface: '#FFFFFF',
+            charcoal: '#1F1A17',
+            muted: '#6B625C',
+            terracotta: '#B84A27',
+            terracottaDark: '#9A3D1F',
+            gold: '#D49A3A',
+            whatsapp: '#25D366',
+            whatsappDark: '#1DA851',
+            borderWarm: '#E8DED1'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-cream text-charcoal font-sans antialiased min-h-screen pb-28">
+
+  <!-- =========================================================
+       ENCABEZADO DEL RESTAURANTE
+       ========================================================= -->
+  <header class="bg-charcoal text-cream relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-terracotta/25 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-56 h-56 rounded-full bg-gold/20 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-3xl mx-auto px-4 sm:px-5 pt-7 pb-6 relative z-10">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-gold font-semibold mb-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            <span id="hdr-etiqueta">Menú del Día — Hoy</span>
+          </span>
+          <h1 id="hdr-nombre" class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-cream">
+            Restaurante La Troncal
+          </h1>
+          <p id="hdr-subtitulo" class="text-cream/85 text-sm mt-1">
+            Sabor casero en Montelíbano · 6:30 a. m. – 3:30 p. m.
+          </p>
+        </div>
+
+        <!-- Botón discreto para abrir el Panel de Edición -->
+        <button
+          id="open-admin-header-btn"
+          type="button"
+          class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cream/10 hover:bg-cream/20 border border-cream/20 text-cream text-xs font-medium transition active:scale-95"
+          aria-label="Editar menú"
+        >
+          <span>⚙️</span>
+          <span class="hidden sm:inline">Editar menú</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       BARRA DE CATEGORÍAS FIJA (STICKY)
+       ========================================================= -->
+  <nav aria-label="Categorías del menú" class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-borderWarm shadow-sm">
+    <div id="category-tabs" class="max-w-3xl mx-auto px-4 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <!-- Pestañas generadas dinámicamente por JS -->
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       CONTENIDO PRINCIPAL DEL MENÚ
+       ========================================================= -->
+  <main id="menu-container" class="max-w-3xl mx-auto px-4 pt-6 pb-8 space-y-8">
+    <!-- Secciones generadas dinámicamente por JS -->
+  </main>
+
+  <!-- =========================================================
+       PIE DE PÁGINA
+       ========================================================= -->
+  <footer class="max-w-3xl mx-auto px-4 py-8 text-center text-xs text-muted border-t border-borderWarm space-y-3">
+    <div class="space-y-1">
+      <p id="ftr-principal" class="font-semibold text-charcoal">
+        Restaurante La Troncal · Montelíbano, Córdoba · Abierto de 6:30 a. m. a 3:30 p. m.
+      </p>
+      <p>
+        Disponibilidad sujeta a cocina. Elige tu proteína y tipo de arroz antes de enviar tu pedido por WhatsApp.
+      </p>
+    </div>
+    <button
+      id="open-admin-footer-btn"
+      type="button"
+      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface hover:bg-borderWarm/40 border border-borderWarm text-charcoal text-xs font-medium transition active:scale-95"
+    >
+      <span>⚙️</span>
+      <span>Editar menú</span>
+    </button>
+  </footer>
+
+  <!-- =========================================================
+       BARRA INFERIOR FLOTANTE DEL CARRITO
+       ========================================================= -->
+  <div id="cart-bar" class="fixed inset-x-0 bottom-0 z-40 px-4 pb-4 pt-2 pointer-events-none transition-all duration-300 translate-y-full opacity-0">
+    <button
+      id="open-cart-btn"
+      type="button"
+      class="pointer-events-auto max-w-3xl mx-auto w-full bg-charcoal hover:bg-black text-cream rounded-2xl px-5 py-3.5 shadow-xl flex items-center justify-between gap-4 transition transform active:scale-[0.99]"
+    >
+      <div class="flex items-center gap-3">
+        <span id="cart-count-badge" class="w-8 h-8 rounded-full bg-terracotta text-white text-sm font-bold flex items-center justify-center">
+          0
+        </span>
+        <div class="text-left">
+          <p class="text-sm font-semibold leading-tight">Ver mi pedido</p>
+          <p class="text-[11px] text-cream/70">Enviar por WhatsApp</p>
+        </div>
+      </div>
+      <div class="text-right">
+        <p id="cart-bar-total" class="text-base font-bold text-gold">$0</p>
+      </div>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MODAL OBLIGATORIO: SELECCIÓN DE PROTEÍNA Y/O TIPO DE ARROZ
+       ========================================================= -->
+  <div id="selection-modal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog" aria-labelledby="selection-modal-title">
+    <div id="selection-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+
+    <div class="absolute inset-x-0 bottom-0 sm:inset-auto sm:top-1/2 sm:left-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:w-full sm:max-w-md bg-cream rounded-t-3xl sm:rounded-3xl shadow-2xl p-5 flex flex-col max-h-[88vh]">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-borderWarm">
+        <div>
+          <span id="selection-modal-kicker" class="inline-block text-[11px] font-semibold uppercase tracking-wider text-terracotta">Paso obligatorio</span>
+          <h2 id="selection-modal-title" class="font-serif text-xl font-bold text-charcoal mt-0.5">Personaliza tu pedido</h2>
+          <p id="selection-modal-subtitle" class="text-xs text-muted mt-0.5"></p>
+        </div>
+        <button
+          id="close-selection-btn"
+          type="button"
+          aria-label="Cerrar selector"
+          class="w-9 h-9 rounded-full bg-surface border border-borderWarm text-charcoal flex items-center justify-center hover:bg-borderWarm/50 transition shrink-0"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="py-4 space-y-5 overflow-y-auto">
+        <!-- Bloque de Proteína (solo para Corrientes) -->
+        <div id="protein-section" class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-charcoal">1. Elige tu proteína</h3>
+            <span class="text-[11px] text-terracotta font-semibold">Obligatorio</span>
+          </div>
+          <div id="protein-options-list" class="grid grid-cols-1 gap-2"></div>
+        </div>
+
+        <!-- Bloque de Tipo de Arroz (Corrientes y Sopas con arroz) -->
+        <div id="rice-section" class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 id="rice-section-title" class="text-xs font-bold uppercase tracking-wider text-charcoal">Tipo de arroz</h3>
+            <span id="rice-required-badge" class="text-[11px] text-terracotta font-semibold">Obligatorio</span>
+          </div>
+          <div id="rice-options-list" class="grid grid-cols-1 gap-2"></div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-borderWarm">
+        <button
+          id="confirm-selection-btn"
+          type="button"
+          disabled
+          class="w-full py-3.5 px-4 rounded-2xl bg-terracotta text-white font-semibold text-sm shadow-md transition disabled:opacity-40 disabled:cursor-not-allowed hover:bg-terracottaDark active:scale-[0.98]"
+        >
+          Confirmar y agregar al pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DRAWER DEL CARRITO DE PEDIDOS
+       ========================================================= -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog" aria-labelledby="cart-modal-title">
+    <div id="cart-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+
+    <div class="absolute inset-x-0 bottom-0 sm:inset-y-0 sm:left-auto sm:right-0 sm:w-full sm:max-w-md bg-cream rounded-t-3xl sm:rounded-t-none sm:rounded-l-3xl shadow-2xl flex flex-col max-h-[92vh] sm:max-h-full">
+      <div class="px-5 py-4 border-b border-borderWarm flex items-center justify-between">
+        <div>
+          <h2 id="cart-modal-title" class="font-serif text-xl font-bold text-charcoal">Tu pedido</h2>
+          <p class="text-xs text-muted">Completa tus datos y envíalo por WhatsApp</p>
+        </div>
+        <button
+          id="close-cart-btn"
+          type="button"
+          aria-label="Cerrar carrito"
+          class="w-9 h-9 rounded-full bg-surface border border-borderWarm text-charcoal flex items-center justify-center hover:bg-borderWarm/50 transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Contenido desplazable: Lista de items + Formulario del cliente -->
+      <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+        <div id="cart-items-list" class="space-y-3"></div>
+
+        <!-- Formulario del cliente -->
+        <div class="pt-3 border-t border-borderWarm space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-charcoal">Datos de entrega</h3>
+
+          <div>
+            <label for="order-customer-name" class="block text-xs font-semibold text-charcoal mb-1">
+              Nombre del cliente <span class="text-terracotta">*</span>
+            </label>
+            <input
+              id="order-customer-name"
+              type="text"
+              placeholder="Ej: Carlos Pérez"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderWarm text-sm text-charcoal placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta"
+            />
+          </div>
+
+          <div>
+            <label for="order-delivery-type" class="block text-xs font-semibold text-charcoal mb-1">
+              Tipo de entrega
+            </label>
+            <select
+              id="order-delivery-type"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderWarm text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta"
+            >
+              <option value="Domicilio">Domicilio</option>
+              <option value="Mesa">Mesa</option>
+              <option value="Recoger">Recoger en el restaurante</option>
+            </select>
+          </div>
+
+          <div id="order-address-group">
+            <label id="order-address-label" for="order-address" class="block text-xs font-semibold text-charcoal mb-1">
+              Dirección <span class="text-terracotta">*</span>
+            </label>
+            <input
+              id="order-address"
+              type="text"
+              placeholder="Ej: Calle 17 # 12-40"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderWarm text-sm text-charcoal placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta"
+            />
+          </div>
+
+          <div id="order-barrio-group">
+            <label for="order-barrio" class="block text-xs font-semibold text-charcoal mb-1">
+              Barrio (Montelíbano) <span class="font-normal text-muted">(opcional)</span>
+            </label>
+            <input
+              id="order-barrio"
+              type="text"
+              placeholder="Ej: Centro, Villa Clemen..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderWarm text-sm text-charcoal placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta"
+            />
+          </div>
+
+          <div>
+            <label for="order-notes" class="block text-xs font-semibold text-charcoal mb-1">
+              Observaciones <span class="font-normal text-muted">(opcional)</span>
+            </label>
+            <input
+              id="order-notes"
+              type="text"
+              placeholder="Ej: Sin ensalada, bien cocida, cubiertos..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-borderWarm text-sm text-charcoal placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-terracotta/30 focus:border-terracotta"
+            />
+          </div>
+        </div>
+
+        <!-- Alerta de validación en línea -->
+        <div id="cart-validation-error" class="hidden rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs text-red-700 font-medium space-y-1"></div>
+      </div>
+
+      <!-- Resumen y botón WhatsApp -->
+      <div class="px-5 py-4 bg-surface border-t border-borderWarm rounded-t-2xl sm:rounded-t-none space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-muted">Total estimado</span>
+          <span id="cart-modal-total" class="text-xl font-bold text-charcoal">$0</span>
+        </div>
+
+        <button
+          id="send-whatsapp-btn"
+          type="button"
+          class="w-full py-3.5 px-4 rounded-2xl bg-whatsapp hover:bg-whatsappDark text-white font-semibold text-sm sm:text-base shadow-lg shadow-whatsapp/25 flex items-center justify-center gap-2.5 transition transform active:scale-[0.98]"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 005.76 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.47-8.4zM12.05 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 01-1.51-5.24c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.8 9.8 0 012.9 6.98c0 5.44-4.43 9.85-9.88 9.85zm5.42-7.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          <span>Pedir por WhatsApp</span>
+        </button>
+
+        <button
+          id="clear-cart-btn"
+          type="button"
+          class="w-full py-1.5 text-xs font-medium text-muted hover:text-terracotta transition"
+        >
+          Vaciar pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PANEL DE ADMINISTRACIÓN (EDITAR MENÚ)
+       ========================================================= -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog" aria-labelledby="admin-modal-title">
+    <div id="admin-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+
+    <div class="absolute inset-0 sm:inset-6 max-w-3xl mx-auto bg-cream sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- Encabezado Admin -->
+      <div class="bg-charcoal text-cream px-5 py-4 flex items-center justify-between gap-3">
+        <div>
+          <h2 id="admin-modal-title" class="font-serif text-xl font-bold flex items-center gap-2">
+            <span>⚙️</span> Editar menú del día
+          </h2>
+          <p class="text-[11px] text-cream/75">Los cambios se guardan automáticamente en este navegador</p>
+        </div>
+        <button
+          id="close-admin-btn"
+          type="button"
+          aria-label="Cerrar editor"
+          class="w-9 h-9 rounded-full bg-cream/10 hover:bg-cream/20 text-cream flex items-center justify-center transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Pestañas Admin -->
+      <div id="admin-tabs" class="px-4 py-2.5 bg-surface border-b border-borderWarm flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+
+      <!-- Contenido Admin -->
+      <div id="admin-content" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4"></div>
+
+      <!-- Barra de acciones globales Admin -->
+      <div class="px-4 sm:px-5 py-3.5 bg-surface border-t border-borderWarm flex flex-wrap items-center justify-between gap-2">
+        <button
+          id="reset-menu-btn"
+          type="button"
+          class="px-3.5 py-2.5 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold transition"
+        >
+          Restaurar menú original
+        </button>
+
+        <button
+          id="download-html-btn"
+          type="button"
+          class="px-4 py-2.5 rounded-xl bg-charcoal hover:bg-black text-cream text-xs font-semibold inline-flex items-center gap-1.5 shadow-sm transition active:scale-95"
+        >
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+          </svg>
+          <span>Descargar HTML con estos cambios</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL DE CONFIRMACIÓN PERSONALIZADO
+       ========================================================= -->
+  <div id="confirm-modal" class="fixed inset-0 z-[60] hidden" aria-modal="true" role="dialog">
+    <div id="confirm-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm bg-surface rounded-3xl p-5 shadow-2xl border border-borderWarm space-y-4">
+      <div>
+        <h3 id="confirm-title" class="font-serif text-lg font-bold text-charcoal">Confirmar acción</h3>
+        <p id="confirm-message" class="text-sm text-muted mt-1"></p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded-xl border border-borderWarm text-xs font-semibold text-charcoal hover:bg-cream transition">
+          Cancelar
+        </button>
+        <button id="confirm-accept-btn" type="button" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold transition">
+          Sí, continuar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST / AVISO RÁPIDO
+       ========================================================= -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-all duration-300 -translate-y-2">
+    <div class="bg-charcoal text-cream text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-gold"></span>
+      <span id="toast-message">Listo</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DATOS INCRUSTADOS (ACTUALIZADOS AL DESCARGAR HTML)
+       ========================================================= -->
+  <script id="embedded-menu-data" type="application/json">
+{
+  "config": {
+    "nombre": "Restaurante La Troncal",
+    "etiquetaDia": "Menú del Día — Hoy",
+    "subtitulo": "Sabor casero en Montelíbano · 6:30 a. m. – 3:30 p. m.",
+    "horario": "6:30 a. m. – 3:30 p. m.",
+    "whatsappNumero": "573000000000"
+  },
+  "sopas": [
+    {
+      "id": "sopa-carne-salada",
+      "nombre": "Sopa de carne salada",
+      "precioPorcion": 8000,
+      "precioArroz": 13000,
+      "disponible": true
+    },
+    {
+      "id": "sopa-hueso",
+      "nombre": "Sopa de hueso",
+      "precioPorcion": 6000,
+      "precioArroz": 9000,
+      "disponible": true
+    }
+  ],
+  "corrientes": [
+    {
+      "id": "corriente-hueso",
+      "nombre": "Corriente con sopa de hueso",
+      "descripcion": "Incluye sopa de hueso, arroz, ensalada, guarapo y proteína a elección.",
+      "precio": 16000,
+      "disponible": true
+    },
+    {
+      "id": "corriente-carne-salada",
+      "nombre": "Corriente con sopa de carne salada",
+      "descripcion": "Incluye sopa de carne salada, arroz, ensalada, guarapo y proteína a elección.",
+      "precio": 20000,
+      "disponible": true
+    }
+  ],
+  "proteinas": [
+    { "id": "prot-1", "nombre": "Pechuga a la plancha", "disponible": true },
+    { "id": "prot-2", "nombre": "Res a la plancha", "disponible": true },
+    { "id": "prot-3", "nombre": "Cerdo a la plancha", "disponible": true },
+    { "id": "prot-4", "nombre": "Carne guisada", "disponible": true },
+    { "id": "prot-5", "nombre": "Costilla de res guisada", "disponible": true },
+    { "id": "prot-6", "nombre": "Costilla de cerdo en salsa", "disponible": true }
+  ],
+  "arroces": [
+    { "id": "arroz-1", "nombre": "Arroz blanco", "disponible": true },
+    { "id": "arroz-2", "nombre": "Arroz de coco", "disponible": true }
+  ]
+}
+  </script>
+
+  <!-- =========================================================
+       JAVASCRIPT: LÓGICA DEL MENÚ, CARRITO, WHATSAPP Y EDITOR
+       ========================================================= -->
+  <script>
+    const STORAGE_KEY = 'la_troncal_menu_final_v1';
+    const DEFAULT_DATA = JSON.parse(document.getElementById('embedded-menu-data').textContent);
+
+    function loadMenuData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (
+            parsed &&
+            parsed.config &&
+            Array.isArray(parsed.sopas) &&
+            Array.isArray(parsed.corrientes) &&
+            Array.isArray(parsed.proteinas) &&
+            Array.isArray(parsed.arroces)
+          ) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn('No se pudo leer localStorage, usando datos por defecto.', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    let menuData = loadMenuData();
+
+    function saveMenuData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(menuData));
+      } catch (e) {
+        console.warn('No se pudo guardar en localStorage.', e);
+      }
+    }
+
+    /* ---------------------------------------------------------
+     * ESTADO DE LA INTERFAZ
+     * --------------------------------------------------------- */
+    let activeTab = 'todo';
+    let adminTab = 'general';
+    let pendingSelection = null; // { type: 'corriente' | 'sopa-arroz', item }
+    let selectedProtein = null;
+    let selectedRice = null;
+    let editingSopaId = null;
+    let editingCorrienteId = null;
+    let editingProtId = null;
+    let editingArrozId = null;
+    let confirmCallback = null;
+    // Map<key, { key, baseNombre, nombre, proteina, arroz, requiereArroz, esCorriente, precio, qty }>
+    const cart = new Map();
+
+    const CLIENT_TABS = [
+      { id: 'todo', label: 'Todo' },
+      { id: 'sopas', label: 'Sopas' },
+      { id: 'corrientes', label: 'Corrientes' },
+      { id: 'proteinas', label: 'Proteínas' },
+      { id: 'arroces', label: 'Tipos de arroz' }
+    ];
+
+    const ADMIN_TABS = [
+      { id: 'general', label: 'General' },
+      { id: 'sopas', label: 'Sopas' },
+      { id: 'corrientes', label: 'Corrientes' },
+      { id: 'proteinas', label: 'Proteínas' },
+      { id: 'arroces', label: 'Tipos de arroz' }
+    ];
+
+    /* ---------------------------------------------------------
+     * UTILIDADES
+     * --------------------------------------------------------- */
+    const formatCOP = (valor) => new Intl.NumberFormat('es-CO', {
+      style: 'currency',
+      currency: 'COP',
+      maximumFractionDigits: 0
+    }).format(Number(valor) || 0);
+
+    const escapeHtml = (str) => String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+    const generateId = (prefix) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+
+    let toastTimer;
+    const showToast = (msg) => {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 1800);
+    };
+
+    const openConfirm = (title, message, onAccept) => {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onAccept;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    };
+
+    const closeConfirm = () => {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmCallback = null;
+    };
+
+    /* ---------------------------------------------------------
+     * RENDERIZADO: CABECERA, PIE, PESTAÑAS Y MENÚ
+     * --------------------------------------------------------- */
+    const renderHeaderAndFooter = () => {
+      const { nombre, etiquetaDia, subtitulo, horario } = menuData.config;
+      document.getElementById('hdr-nombre').textContent = nombre;
+      document.getElementById('hdr-etiqueta').textContent = etiquetaDia || 'Menú del Día — Hoy';
+      document.getElementById('hdr-subtitulo').textContent = subtitulo;
+      document.getElementById('ftr-principal').textContent =
+        `${nombre} · Montelíbano, Córdoba · Abierto de ${horario || '6:30 a. m. – 3:30 p. m.'}`;
+      document.title = `${nombre} — Menú del Día`;
+    };
+
+    const renderCategoryTabs = () => {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CLIENT_TABS.map((tab) => {
+        const isActive = tab.id === activeTab;
+        return `
+          <button
+            type="button"
+            data-tab="${tab.id}"
+            class="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap shrink-0 transition ${
+              isActive
+                ? 'bg-charcoal text-cream shadow-sm'
+                : 'bg-surface text-muted border border-borderWarm hover:border-terracotta/50 hover:text-charcoal'
+            }"
+          >${tab.label}</button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          renderCategoryTabs();
+          renderMenu();
+        });
+      });
+    };
+
+    const renderMenu = () => {
+      const container = document.getElementById('menu-container');
+      const sections = [];
+
+      // 1. SOPAS
+      if (activeTab === 'todo' || activeTab === 'sopas') {
+        sections.push(`
+          <section id="sec-sopas">
+            <div class="flex items-center gap-3 mb-4">
+              <h2 class="font-serif text-2xl font-bold text-charcoal">Sopas</h2>
+              <div class="h-px flex-1 bg-borderWarm"></div>
+            </div>
+            <div class="grid grid-cols-1 gap-3.5">
+              ${menuData.sopas.length === 0 ? `<p class="text-sm text-muted">No hay sopas registradas para hoy.</p>` : ''}
+              ${menuData.sopas.map((sopa) => {
+                const keyPorcion = `${sopa.id}::porcion`;
+                const qtyPorcion = cart.get(keyPorcion)?.qty || 0;
+                const isAgotada = !sopa.disponible;
+
+                return `
+                  <article class="bg-surface rounded-2xl p-4 border border-borderWarm shadow-xs ${isAgotada ? 'opacity-65' : ''}">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <h3 class="font-semibold text-base sm:text-lg text-charcoal">${escapeHtml(sopa.nombre)}</h3>
+                      ${isAgotada ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">Agotada</span>` : ''}
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <!-- Porción -->
+                      <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-cream/70 border border-borderWarm">
+                        <div>
+                          <p class="text-xs font-medium text-muted">Porción</p>
+                          <p class="font-bold text-sm text-terracotta">${formatCOP(sopa.precioPorcion)}</p>
+                        </div>
+                        ${isAgotada ? `<span class="text-xs text-muted font-medium">No disp.</span>` : (
+                          qtyPorcion === 0
+                            ? `<button type="button" data-add-sopa-porcion="${sopa.id}" class="px-3 py-1.5 rounded-lg bg-charcoal hover:bg-terracotta text-cream text-xs font-semibold transition active:scale-95">+ Agregar</button>`
+                            : `<div class="inline-flex items-center gap-1.5 bg-surface border border-borderWarm rounded-lg p-0.5">
+                                <button type="button" data-dec-key="${keyPorcion}" class="w-6 h-6 rounded bg-cream font-bold text-sm">−</button>
+                                <span class="min-w-[1.2rem] text-center text-xs font-bold">${qtyPorcion}</span>
+                                <button type="button" data-inc-key="${keyPorcion}" class="w-6 h-6 rounded bg-terracotta text-white font-bold text-sm">+</button>
+                              </div>`
+                        )}
+                      </div>
+
+                      <!-- Con arroz, ensalada y guarapo -->
+                      <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-cream/70 border border-borderWarm">
+                        <div>
+                          <p class="text-xs font-medium text-muted">Con arroz, ensalada y guarapo</p>
+                          <p class="font-bold text-sm text-terracotta">${formatCOP(sopa.precioArroz)}</p>
+                        </div>
+                        ${isAgotada
+                          ? `<span class="text-xs text-muted font-medium">No disp.</span>`
+                          : `<button type="button" data-select-sopa-arroz="${sopa.id}" class="px-3 py-1.5 rounded-lg bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold transition active:scale-95 whitespace-nowrap">Elegir arroz</button>`
+                        }
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `);
+      }
+
+      // 2. CORRIENTES
+      if (activeTab === 'todo' || activeTab === 'corrientes') {
+        sections.push(`
+          <section id="sec-corrientes">
+            <div class="flex items-center gap-3 mb-4">
+              <h2 class="font-serif text-2xl font-bold text-charcoal">Corrientes</h2>
+              <div class="h-px flex-1 bg-borderWarm"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              ${menuData.corrientes.length === 0 ? `<p class="text-sm text-muted">No hay corrientes registrados para hoy.</p>` : ''}
+              ${menuData.corrientes.map((item) => {
+                const isAgotado = !item.disponible;
+                return `
+                  <article class="bg-surface rounded-2xl p-4 border border-borderWarm shadow-xs flex flex-col justify-between gap-3 ${isAgotado ? 'opacity-65' : ''}">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="inline-block text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold/15 text-[#8A5D14] border border-gold/30">
+                          Almuerzo completo
+                        </span>
+                        ${isAgotado ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">Agotado</span>` : ''}
+                      </div>
+                      <h3 class="font-semibold text-base text-charcoal mt-1">${escapeHtml(item.nombre)}</h3>
+                      <p class="text-xs text-muted mt-1 leading-relaxed">${escapeHtml(item.descripcion || 'Incluye arroz, ensalada, guarapo y proteína a elección.')}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-borderWarm/60">
+                      <span class="font-bold text-base text-terracotta">${formatCOP(item.precio)}</span>
+                      ${isAgotado
+                        ? `<span class="text-xs text-muted font-medium">No disp.</span>`
+                        : `<button type="button" data-select-corriente="${item.id}" class="px-3.5 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold transition active:scale-95">
+                            Elegir proteína y arroz
+                          </button>`
+                      }
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `);
+      }
+
+      // 3. PROTEÍNAS
+      if (activeTab === 'todo' || activeTab === 'proteinas') {
+        sections.push(`
+          <section id="sec-proteinas">
+            <div class="flex items-center gap-3 mb-4">
+              <h2 class="font-serif text-2xl font-bold text-charcoal">Proteínas disponibles</h2>
+              <div class="h-px flex-1 bg-borderWarm"></div>
+            </div>
+            <div class="bg-surface rounded-2xl p-4 sm:p-5 border border-borderWarm shadow-xs">
+              <p class="text-xs sm:text-sm text-muted mb-3.5">
+                Se eligen obligatoriamente al pedir cualquiera de los <strong>Corrientes</strong> del día:
+              </p>
+              <div class="flex flex-wrap gap-2">
+                ${menuData.proteinas.length === 0 ? `<p class="text-sm text-muted">No hay proteínas registradas.</p>` : ''}
+                ${menuData.proteinas.map((prot) => `
+                  <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-sm font-medium ${
+                    prot.disponible
+                      ? 'bg-cream border-borderWarm text-charcoal'
+                      : 'bg-red-50/60 border-red-200 text-muted line-through'
+                  }">
+                    <span class="w-2 h-2 rounded-full ${prot.disponible ? 'bg-gold' : 'bg-red-400'}"></span>
+                    ${escapeHtml(prot.nombre)}
+                    ${prot.disponible ? '' : '<span class="text-[10px] no-underline text-red-700 font-semibold">(Agotada)</span>'}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        `);
+      }
+
+      // 4. TIPOS DE ARROZ
+      if (activeTab === 'todo' || activeTab === 'arroces') {
+        sections.push(`
+          <section id="sec-arroces">
+            <div class="flex items-center gap-3 mb-4">
+              <h2 class="font-serif text-2xl font-bold text-charcoal">Tipos de arroz</h2>
+              <div class="h-px flex-1 bg-borderWarm"></div>
+            </div>
+            <div class="bg-surface rounded-2xl p-4 sm:p-5 border border-borderWarm shadow-xs">
+              <p class="text-xs sm:text-sm text-muted mb-3.5">
+                Disponibles para <strong>Sopas con arroz</strong> y <strong>Corrientes</strong>:
+              </p>
+              <div class="flex flex-wrap gap-2">
+                ${menuData.arroces.length === 0 ? `<p class="text-sm text-muted">No hay tipos de arroz registrados.</p>` : ''}
+                ${menuData.arroces.map((arroz) => `
+                  <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-sm font-medium ${
+                    arroz.disponible
+                      ? 'bg-cream border-borderWarm text-charcoal'
+                      : 'bg-red-50/60 border-red-200 text-muted line-through'
+                  }">
+                    <span class="w-2 h-2 rounded-full ${arroz.disponible ? 'bg-terracotta' : 'bg-red-400'}"></span>
+                    ${escapeHtml(arroz.nombre)}
+                    ${arroz.disponible ? '' : '<span class="text-[10px] no-underline text-red-700 font-semibold">(Agotado)</span>'}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        `);
+      }
+
+      container.innerHTML = sections.join('');
+
+      container.querySelectorAll('[data-add-sopa-porcion]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sopa = menuData.sopas.find((s) => s.id === btn.dataset.addSopaPorcion);
+          if (!sopa || !sopa.disponible) return;
+          addItemToCart({
+            key: `${sopa.id}::porcion`,
+            baseNombre: `${sopa.nombre} (porción)`,
+            nombre: `${sopa.nombre} (porción)`,
+            proteina: null,
+            arroz: null,
+            esCorriente: false,
+            requiereArroz: false,
+            precio: sopa.precioPorcion
+          });
+        });
+      });
+
+      container.querySelectorAll('[data-select-sopa-arroz]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sopa = menuData.sopas.find((s) => s.id === btn.dataset.selectSopaArroz);
+          if (sopa && sopa.disponible) openSelectionModal({ type: 'sopa-arroz', item: sopa });
+        });
+      });
+
+      container.querySelectorAll('[data-select-corriente]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = menuData.corrientes.find((c) => c.id === btn.dataset.selectCorriente);
+          if (item && item.disponible) openSelectionModal({ type: 'corriente', item });
+        });
+      });
+
+      container.querySelectorAll('[data-inc-key]').forEach((btn) => {
+        btn.addEventListener('click', () => changeCartQty(btn.dataset.incKey, 1));
+      });
+
+      container.querySelectorAll('[data-dec-key]').forEach((btn) => {
+        btn.addEventListener('click', () => changeCartQty(btn.dataset.decKey, -1));
+      });
+    };
+
+    /* ---------------------------------------------------------
+     * MODAL OBLIGATORIO DE PROTEÍNA Y/O TIPO DE ARROZ
+     * --------------------------------------------------------- */
+    const openSelectionModal = (selection) => {
+      pendingSelection = selection;
+      selectedProtein = null;
+      selectedRice = null;
+
+      const isCorriente = selection.type === 'corriente';
+      const availableRice = menuData.arroces.filter((a) => a.disponible);
+      const availableProteins = menuData.proteinas.filter((p) => p.disponible);
+
+      if (availableRice.length === 1) {
+        selectedRice = availableRice[0].nombre;
+      }
+
+      document.getElementById('selection-modal-kicker').textContent =
+        isCorriente ? 'Paso obligatorio' : 'Elige tu arroz';
+      document.getElementById('selection-modal-title').textContent =
+        isCorriente ? 'Elige tu proteína y arroz' : 'Elige el tipo de arroz';
+      document.getElementById('selection-modal-subtitle').textContent =
+        `${selection.item.nombre} — ${formatCOP(isCorriente ? selection.item.precio : selection.item.precioArroz)}`;
+
+      const proteinSection = document.getElementById('protein-section');
+      const riceSectionTitle = document.getElementById('rice-section-title');
+      const riceBadge = document.getElementById('rice-required-badge');
+      const confirmBtn = document.getElementById('confirm-selection-btn');
+
+      proteinSection.classList.toggle('hidden', !isCorriente);
+      riceSectionTitle.textContent = isCorriente ? '2. Elige tu tipo de arroz' : 'Tipo de arroz';
+
+      const evaluateConfirmState = () => {
+        const hasRiceOptions = availableRice.length > 0;
+        const riceOk = !hasRiceOptions || Boolean(selectedRice);
+        const proteinOk = !isCorriente || (availableProteins.length > 0 && Boolean(selectedProtein));
+
+        if (hasRiceOptions) {
+          riceBadge.textContent = availableRice.length === 1 ? 'Preseleccionado' : 'Obligatorio';
+          riceBadge.className = availableRice.length === 1
+            ? 'text-[11px] text-emerald-700 font-semibold'
+            : 'text-[11px] text-terracotta font-semibold';
+        } else {
+          riceBadge.textContent = 'Sin opciones disp.';
+          riceBadge.className = 'text-[11px] text-muted font-medium';
+        }
+
+        confirmBtn.disabled = !(riceOk && proteinOk);
+      };
+
+      const renderOptions = () => {
+        if (isCorriente) {
+          const pList = document.getElementById('protein-options-list');
+          if (menuData.proteinas.length === 0) {
+            pList.innerHTML = `<p class="text-xs text-muted bg-surface rounded-xl p-3 border border-borderWarm">No hay proteínas configuradas. Agrégalas en ⚙️ Editar menú.</p>`;
+          } else {
+            pList.innerHTML = menuData.proteinas.map((prot) => {
+              const isSelected = prot.nombre === selectedProtein;
+              const isDisabled = !prot.disponible;
+              return `
+                <button
+                  type="button"
+                  data-protein-name="${escapeHtml(prot.nombre)}"
+                  ${isDisabled ? 'disabled' : ''}
+                  class="w-full text-left px-4 py-3 rounded-2xl border text-sm font-semibold flex items-center justify-between transition ${
+                    isDisabled
+                      ? 'bg-borderWarm/30 border-borderWarm text-muted line-through cursor-not-allowed opacity-70'
+                      : isSelected
+                        ? 'bg-terracotta/10 border-terracotta text-charcoal ring-2 ring-terracotta/25'
+                        : 'bg-surface border-borderWarm hover:border-terracotta/60 text-charcoal active:scale-[0.99]'
+                  }"
+                >
+                  <span>${escapeHtml(prot.nombre)}</span>
+                  ${isDisabled
+                    ? '<span class="text-[11px] font-semibold text-red-700 no-underline">Agotada</span>'
+                    : `<span class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                        isSelected ? 'border-terracotta bg-terracotta' : 'border-borderWarm'
+                      }">${isSelected ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}</span>`
+                  }
+                </button>
+              `;
+            }).join('');
+
+            pList.querySelectorAll('button:not([disabled])').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                selectedProtein = btn.dataset.proteinName;
+                renderOptions();
+              });
+            });
+          }
+        }
+
+        const rList = document.getElementById('rice-options-list');
+        if (menuData.arroces.length === 0) {
+          rList.innerHTML = `<p class="text-xs text-muted bg-surface rounded-xl p-3 border border-borderWarm">No hay tipos de arroz configurados. Agrégalos en ⚙️ Editar menú.</p>`;
+        } else {
+          rList.innerHTML = menuData.arroces.map((arroz) => {
+            const isSelected = arroz.nombre === selectedRice;
+            const isDisabled = !arroz.disponible;
+            return `
+              <button
+                type="button"
+                data-rice-name="${escapeHtml(arroz.nombre)}"
+                ${isDisabled ? 'disabled' : ''}
+                class="w-full text-left px-4 py-3 rounded-2xl border text-sm font-semibold flex items-center justify-between transition ${
+                  isDisabled
+                    ? 'bg-borderWarm/30 border-borderWarm text-muted line-through cursor-not-allowed opacity-70'
+                    : isSelected
+                      ? 'bg-gold/15 border-gold text-charcoal ring-2 ring-gold/30'
+                      : 'bg-surface border-borderWarm hover:border-gold text-charcoal active:scale-[0.99]'
+                }"
+              >
+                <span>${escapeHtml(arroz.nombre)}</span>
+                ${isDisabled
+                  ? '<span class="text-[11px] font-semibold text-red-700 no-underline">Agotado</span>'
+                  : `<span class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                      isSelected ? 'border-terracotta bg-terracotta' : 'border-borderWarm'
+                    }">${isSelected ? '<span class="w-2 h-2 rounded-full bg-white"></span>' : ''}</span>`
+                }
+              </button>
+            `;
+          }).join('');
+
+          rList.querySelectorAll('button:not([disabled])').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              selectedRice = btn.dataset.riceName;
+              renderOptions();
+            });
+          });
+        }
+
+        evaluateConfirmState();
+      };
+
+      renderOptions();
+      document.getElementById('selection-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeSelectionModal = () => {
+      document.getElementById('selection-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      pendingSelection = null;
+      selectedProtein = null;
+      selectedRice = null;
+    };
+
+    /* ---------------------------------------------------------
+     * CARRITO, VALIDACIÓN Y MENSAJE DE WHATSAPP
+     * --------------------------------------------------------- */
+    const addItemToCart = (entry) => {
+      const existing = cart.get(entry.key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.set(entry.key, { ...entry, qty: 1 });
+      }
+      showToast('Agregado al pedido');
+      updateCartUI();
+      renderMenu();
+    };
+
+    const changeCartQty = (key, delta) => {
+      const existing = cart.get(key);
+      if (!existing) return;
+      existing.qty += delta;
+      if (existing.qty <= 0) {
+        cart.delete(key);
+      }
+      updateCartUI();
+      renderMenu();
+    };
+
+    const removeCartItem = (key) => {
+      cart.delete(key);
+      updateCartUI();
+      renderMenu();
+    };
+
+    const getCartTotals = () => {
+      let totalItems = 0;
+      let totalPrice = 0;
+      cart.forEach((item) => {
+        totalItems += item.qty;
+        totalPrice += item.precio * item.qty;
+      });
+      return { totalItems, totalPrice };
+    };
+
+    const updateDeliveryFieldsUI = () => {
+      const type = document.getElementById('order-delivery-type').value;
+      const addrGroup = document.getElementById('order-address-group');
+      const addrLabel = document.getElementById('order-address-label');
+      const addrInput = document.getElementById('order-address');
+      const barrioGroup = document.getElementById('order-barrio-group');
+
+      if (type === 'Domicilio') {
+        addrGroup.classList.remove('hidden');
+        barrioGroup.classList.remove('hidden');
+        addrLabel.innerHTML = 'Dirección <span class="text-terracotta">*</span>';
+        addrInput.placeholder = 'Ej: Calle 17 # 12-40';
+      } else if (type === 'Mesa') {
+        addrGroup.classList.remove('hidden');
+        barrioGroup.classList.add('hidden');
+        addrLabel.innerHTML = 'Número de mesa <span class="text-terracotta">*</span>';
+        addrInput.placeholder = 'Ej: Mesa 4';
+      } else {
+        addrGroup.classList.add('hidden');
+        barrioGroup.classList.add('hidden');
+      }
+      hideValidationError();
+    };
+
+    const showValidationErrors = (errors) => {
+      const box = document.getElementById('cart-validation-error');
+      box.innerHTML = errors.map((err) => `<p>• ${escapeHtml(err)}</p>`).join('');
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    const hideValidationError = () => {
+      const box = document.getElementById('cart-validation-error');
+      box.classList.add('hidden');
+      box.innerHTML = '';
+    };
+
+    const updateCartUI = () => {
+      const { totalItems, totalPrice } = getCartTotals();
+      const cartBar = document.getElementById('cart-bar');
+      document.getElementById('cart-count-badge').textContent = totalItems;
+      document.getElementById('cart-bar-total').textContent = formatCOP(totalPrice);
+      document.getElementById('cart-modal-total').textContent = formatCOP(totalPrice);
+
+      if (totalItems > 0) {
+        cartBar.classList.remove('translate-y-full', 'opacity-0');
+        cartBar.classList.add('translate-y-0', 'opacity-100');
+      } else {
+        cartBar.classList.add('translate-y-full', 'opacity-0');
+        cartBar.classList.remove('translate-y-0', 'opacity-100');
+        hideValidationError();
+        closeCartModal();
+      }
+      renderCartItemsList();
+    };
+
+    const renderCartItemsList = () => {
+      const listEl = document.getElementById('cart-items-list');
+      if (cart.size === 0) {
+        listEl.innerHTML = `<p class="text-sm text-muted text-center py-8">Tu pedido está vacío.</p>`;
+        return;
+      }
+
+      const rows = [];
+      cart.forEach((item) => {
+        rows.push(`
+          <div class="bg-surface rounded-2xl p-3.5 border border-borderWarm flex items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <p class="font-semibold text-sm text-charcoal leading-snug">${item.qty}x ${escapeHtml(item.nombre)}</p>
+              <p class="text-xs text-muted mt-1">${formatCOP(item.precio)} c/u · Subtotal: <strong class="text-terracotta">${formatCOP(item.precio * item.qty)}</strong></p>
+              <button type="button" data-cart-del="${escapeHtml(item.key)}" class="mt-1.5 text-[11px] font-medium text-red-600 hover:text-red-800">
+                Eliminar
+              </button>
+            </div>
+            <div class="inline-flex items-center gap-1.5 bg-cream border border-borderWarm rounded-xl p-1 shrink-0">
+              <button type="button" data-cart-dec="${escapeHtml(item.key)}" class="w-7 h-7 rounded-lg bg-surface text-charcoal font-bold flex items-center justify-center hover:bg-borderWarm/60">−</button>
+              <span class="min-w-[1.25rem] text-center text-sm font-bold">${item.qty}</span>
+              <button type="button" data-cart-inc="${escapeHtml(item.key)}" class="w-7 h-7 rounded-lg bg-terracotta text-white font-bold flex items-center justify-center hover:bg-terracottaDark">+</button>
+            </div>
+          </div>
+        `);
+      });
+
+      listEl.innerHTML = rows.join('');
+
+      listEl.querySelectorAll('[data-cart-inc]').forEach((btn) => {
+        btn.addEventListener('click', () => changeCartQty(btn.dataset.cartInc, 1));
+      });
+      listEl.querySelectorAll('[data-cart-dec]').forEach((btn) => {
+        btn.addEventListener('click', () => changeCartQty(btn.dataset.cartDec, -1));
+      });
+      listEl.querySelectorAll('[data-cart-del]').forEach((btn) => {
+        btn.addEventListener('click', () => removeCartItem(btn.dataset.cartDel));
+      });
+    };
+
+    const openCartModal = () => {
+      updateDeliveryFieldsUI();
+      document.getElementById('cart-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeCartModal = () => {
+      document.getElementById('cart-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    const validarPedido = () => {
+      const errores = [];
+
+      if (cart.size === 0) {
+        errores.push('Agrega al menos un plato al pedido.');
+      }
+
+      cart.forEach((item) => {
+        if (item.esCorriente && !item.proteina) {
+          errores.push(`Falta elegir proteína para "${item.baseNombre}".`);
+        }
+        if ((item.esCorriente || item.requiereArroz) && !item.arroz) {
+          errores.push(`Falta elegir tipo de arroz para "${item.baseNombre}".`);
+        }
+      });
+
+      const nombre = document.getElementById('order-customer-name').value.trim();
+      const tipoEntrega = document.getElementById('order-delivery-type').value;
+      const direccion = document.getElementById('order-address').value.trim();
+      const barrio = document.getElementById('order-barrio').value.trim();
+      const observaciones = document.getElementById('order-notes').value.trim();
+
+      if (!nombre) {
+        errores.push('Escribe el nombre del cliente.');
+      }
+      if (tipoEntrega === 'Domicilio' && !direccion) {
+        errores.push('Indica la dirección para el domicilio en Montelíbano.');
+      }
+      if (tipoEntrega === 'Mesa' && !direccion) {
+        errores.push('Indica el número o referencia de mesa.');
+      }
+
+      return {
+        valido: errores.length === 0,
+        errores,
+        cliente: { nombre, tipoEntrega, direccion, barrio, observaciones }
+      };
+    };
+
+    const sendOrderToWhatsApp = () => {
+      const check = validarPedido();
+      if (!check.valido) {
+        showValidationErrors(check.errores);
+        return;
+      }
+
+      hideValidationError();
+      const { totalPrice } = getCartTotals();
+      const { nombre, tipoEntrega, direccion, barrio, observaciones } = check.cliente;
+      const horaPedido = new Date().toLocaleTimeString('es-CO', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      });
+
+      const lineasItems = [];
+      cart.forEach((item) => {
+        lineasItems.push(`- ${item.qty}x ${item.nombre} (${formatCOP(item.precio * item.qty)})`);
+      });
+
+      let textoDireccion = 'Recoger en el restaurante';
+      if (tipoEntrega === 'Domicilio') {
+        textoDireccion = barrio ? `${direccion} · Barrio: ${barrio}` : direccion;
+      } else if (tipoEntrega === 'Mesa') {
+        textoDireccion = direccion;
+      }
+
+      const horario = menuData.config.horario || '6:30 a. m. – 3:30 p. m.';
+      const mensaje = [
+        `Hola, quiero hacer un pedido en *${menuData.config.nombre}* (Montelíbano · ${horario})`,
+        `Hora del pedido: ${horaPedido}`,
+        '',
+        'Detalle del pedido:',
+        ...lineasItems,
+        '',
+        `Cliente: ${nombre}`,
+        `Tipo de entrega: ${tipoEntrega}`,
+        `Dirección / Barrio (Montelíbano): ${textoDireccion}`,
+        `Observaciones: ${observaciones || 'Ninguna'}`,
+        '',
+        `Total estimado: ${formatCOP(totalPrice)}`
+      ].join('\n');
+
+      const waNum = String(menuData.config.whatsappNumero || '573000000000').replace(/\D/g, '');
+      const url = `https://wa.me/${waNum}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    };
+
+    /* ---------------------------------------------------------
+     * PANEL DE ADMINISTRACIÓN (EDITAR MENÚ)
+     * --------------------------------------------------------- */
+    const openAdminModal = () => {
+      renderAdminTabs();
+      renderAdminContent();
+      document.getElementById('admin-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeAdminModal = () => {
+      document.getElementById('admin-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      editingSopaId = null;
+      editingCorrienteId = null;
+      editingProtId = null;
+      editingArrozId = null;
+    };
+
+    const syncAll = (toastMsg) => {
+      saveMenuData();
+      renderHeaderAndFooter();
+      renderMenu();
+      renderAdminContent();
+      if (toastMsg) showToast(toastMsg);
+    };
+
+    const renderAdminTabs = () => {
+      const container = document.getElementById('admin-tabs');
+      container.innerHTML = ADMIN_TABS.map((t) => {
+        const active = t.id === adminTab;
+        return `
+          <button
+            type="button"
+            data-admin-tab="${t.id}"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition ${
+              active
+                ? 'bg-terracotta text-white'
+                : 'bg-cream text-muted border border-borderWarm hover:text-charcoal'
+            }"
+          >${t.label}</button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          adminTab = btn.dataset.adminTab;
+          editingSopaId = null;
+          editingCorrienteId = null;
+          editingProtId = null;
+          editingArrozId = null;
+          renderAdminTabs();
+          renderAdminContent();
+        });
+      });
+    };
+
+    const renderAdminContent = () => {
+      const el = document.getElementById('admin-content');
+
+      // --- PESTAÑA GENERAL ---
+      if (adminTab === 'general') {
+        el.innerHTML = `
+          <form id="form-config" class="bg-surface rounded-2xl p-4 sm:p-5 border border-borderWarm space-y-3.5">
+            <div>
+              <label for="cfg-nombre" class="block text-xs font-semibold text-charcoal mb-1">Nombre del restaurante</label>
+              <input id="cfg-nombre" type="text" required value="${escapeHtml(menuData.config.nombre)}"
+                class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderWarm text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30" />
+            </div>
+            <div>
+              <label for="cfg-subtitulo" class="block text-xs font-semibold text-charcoal mb-1">Subtítulo del encabezado</label>
+              <input id="cfg-subtitulo" type="text" value="${escapeHtml(menuData.config.subtitulo)}"
+                class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderWarm text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30" />
+            </div>
+            <div>
+              <label for="cfg-horario" class="block text-xs font-semibold text-charcoal mb-1">Horario de atención</label>
+              <input id="cfg-horario" type="text" value="${escapeHtml(menuData.config.horario || '')}"
+                class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderWarm text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30" />
+            </div>
+            <div>
+              <label for="cfg-whatsapp" class="block text-xs font-semibold text-charcoal mb-1">
+                Número de WhatsApp <span class="font-normal text-muted">(con indicativo 57, sin + ni espacios)</span>
+              </label>
+              <input id="cfg-whatsapp" type="text" required value="${escapeHtml(menuData.config.whatsappNumero)}"
+                placeholder="573001234567"
+                class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderWarm text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30" />
+            </div>
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold transition">
+              Guardar configuración
+            </button>
+          </form>
+        `;
+
+        el.querySelector('#form-config').addEventListener('submit', (e) => {
+          e.preventDefault();
+          menuData.config.nombre = document.getElementById('cfg-nombre').value.trim() || 'Restaurante La Troncal';
+          menuData.config.subtitulo = document.getElementById('cfg-subtitulo').value.trim();
+          menuData.config.horario = document.getElementById('cfg-horario').value.trim();
+          menuData.config.whatsappNumero = document.getElementById('cfg-whatsapp').value.replace(/\D/g, '') || '573000000000';
+          syncAll('Configuración guardada');
+        });
+        return;
+      }
+
+      // --- PESTAÑA SOPAS ---
+      if (adminTab === 'sopas') {
+        const editing = menuData.sopas.find((s) => s.id === editingSopaId);
+        el.innerHTML = `
+          <form id="form-sopa" class="bg-surface rounded-2xl p-4 border border-borderWarm space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-charcoal">
+              ${editing ? 'Editar sopa' : 'Agregar nueva sopa'}
+            </h3>
+            <input id="sopa-nombre" type="text" required placeholder="Nombre (ej: Sopa de mondongo)"
+              value="${editing ? escapeHtml(editing.nombre) : ''}"
+              class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderWarm text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="sopa-porcion" type="number" min="0" required placeholder="Precio porción (COP)"
+                value="${editing ? editing.precioPorcion : ''}"
+                class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderWarm text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30" />
+              <input id="sopa-arroz" type="number" min="0" required placeholder="Precio con arroz (COP)"
+                value="${editing ? editing.precioArroz : ''}"
+                class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderWarm text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30" />
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold transition">
+                ${editing ? 'Guardar cambios' : '+ Agregar sopa'}
+              </button>
+              ${editing ? `<button type="button" id="cancel-edit-sopa" class="px-3 py-2 rounded-xl border border-borderWarm text-xs font-medium text-muted">Cancelar</button>` : ''}
+            </div>
+          </form>
+
+          <div class="space-y-2.5">
+            ${menuData.sopas.length === 0 ? `<p class="text-xs text-muted text-center py-4">No hay sopas registradas.</p>` : ''}
+            ${menuData.sopas.map((s) => `
+              <div class="bg-surface rounded-2xl p-3.5 border border-borderWarm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-semibold text-sm ${s.disponible ? 'text-charcoal' : 'line-through text-muted'}">${escapeHtml(s.nombre)}</p>
+                  <p class="text-xs text-muted mt-0.5">Porción: ${formatCOP(s.precioPorcion)} · Con arroz: ${formatCOP(s.precioArroz)}</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <button type="button" data-toggle-sopa="${s.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition ${
+                    s.disponible ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-red-50 text-red-700 border-red-200'
+                  }">${s.disponible ? 'Disponible' : 'Agotada'}</button>
+                  <button type="button" data-edit-sopa="${s.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-cream border border-borderWarm text-charcoal hover:bg-borderWarm/50">Editar</button>
+                  <button type="button" data-del-sopa="${s.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100">Eliminar</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        el.querySelector('#form-sopa').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nombre = document.getElementById('sopa-nombre').value.trim();
+          const precioPorcion = Number(document.getElementById('sopa-porcion').value);
+          const precioArroz = Number(document.getElementById('sopa-arroz').value);
+          if (!nombre) return;
+
+          if (editingSopaId) {
+            const idx = menuData.sopas.findIndex((s) => s.id === editingSopaId);
+            if (idx > -1) menuData.sopas[idx] = { ...menuData.sopas[idx], nombre, precioPorcion, precioArroz };
+            editingSopaId = null;
+            syncAll('Sopa actualizada');
+          } else {
+            menuData.sopas.push({ id: generateId('sopa'), nombre, precioPorcion, precioArroz, disponible: true });
+            syncAll('Sopa agregada');
+          }
+        });
+
+        el.querySelector('#cancel-edit-sopa')?.addEventListener('click', () => {
+          editingSopaId = null;
+          renderAdminContent();
+        });
+
+        el.querySelectorAll('[data-toggle-sopa]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const s = menuData.sopas.find((i) => i.id === btn.dataset.toggleSopa);
+            if (s) {
+              s.disponible = !s.disponible;
+              syncAll(s.disponible ? 'Sopa disponible' : 'Sopa marcada agotada');
+            }
+          });
+        });
+
+        el.querySelectorAll('[data-edit-sopa]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            editingSopaId = btn.dataset.editSopa;
+            renderAdminContent();
+          });
+        });
+
+        el.querySelectorAll('[data-del-sopa]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            menuData.sopas = menuData.sopas.filter((i) => i.id !== btn.dataset.delSopa);
+            syncAll('Sopa eliminada');
+          });
+        });
+        return;
+      }
+
+      // --- PESTAÑA CORRIENTES ---
+      if (adminTab === 'corrientes') {
+        const editing = menuData.corrientes.find((c) => c.id === editingCorrienteId);
+        el.innerHTML = `
+          <form id="form-corriente" class="bg-surface rounded-2xl p-4 border border-borderWarm space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-charcoal">
+              ${editing ? 'Editar corriente' : 'Agregar nuevo corriente'}
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input id="corr-nombre" type="text" required placeholder="Nombre del corriente"
+                value="${editing ? escapeHtml(editing.nombre) : ''}"
+                class="sm:col-span-2 w-full px-3.5 py-2 rounded-xl bg-cream border border-borderWarm text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30" />
+              <input id="corr-precio" type="number" min="0" required placeholder="Precio (COP)"
+                value="${editing ? editing.precio : ''}"
+                class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderWarm text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30" />
+            </div>
+            <input id="corr-desc" type="text" placeholder="Descripción (ej: Incluye arroz, ensalada, guarapo y proteína)"
+              value="${editing ? escapeHtml(editing.descripcion || '') : ''}"
+              class="w-full px-3.5 py-2 rounded-xl bg-cream border border-borderWarm text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30" />
+            <div class="flex items-center gap-2">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold transition">
+                ${editing ? 'Guardar cambios' : '+ Agregar corriente'}
+              </button>
+              ${editing ? `<button type="button" id="cancel-edit-corr" class="px-3 py-2 rounded-xl border border-borderWarm text-xs font-medium text-muted">Cancelar</button>` : ''}
+            </div>
+          </form>
+
+          <div class="space-y-2.5">
+            ${menuData.corrientes.length === 0 ? `<p class="text-xs text-muted text-center py-4">No hay corrientes registrados.</p>` : ''}
+            ${menuData.corrientes.map((c) => `
+              <div class="bg-surface rounded-2xl p-3.5 border border-borderWarm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <p class="font-semibold text-sm ${c.disponible ? 'text-charcoal' : 'line-through text-muted'}">${escapeHtml(c.nombre)}</p>
+                  <p class="text-xs text-muted mt-0.5">${formatCOP(c.precio)} · ${escapeHtml(c.descripcion || '')}</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                  <button type="button" data-toggle-corr="${c.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition ${
+                    c.disponible ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-red-50 text-red-700 border-red-200'
+                  }">${c.disponible ? 'Disponible' : 'Agotado'}</button>
+                  <button type="button" data-edit-corr="${c.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-cream border border-borderWarm text-charcoal hover:bg-borderWarm/50">Editar</button>
+                  <button type="button" data-del-corr="${c.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100">Eliminar</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        el.querySelector('#form-corriente').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nombre = document.getElementById('corr-nombre').value.trim();
+          const precio = Number(document.getElementById('corr-precio').value);
+          const descripcion = document.getElementById('corr-desc').value.trim();
+          if (!nombre) return;
+
+          if (editingCorrienteId) {
+            const idx = menuData.corrientes.findIndex((c) => c.id === editingCorrienteId);
+            if (idx > -1) menuData.corrientes[idx] = { ...menuData.corrientes[idx], nombre, precio, descripcion };
+            editingCorrienteId = null;
+            syncAll('Corriente actualizado');
+          } else {
+            menuData.corrientes.push({ id: generateId('corriente'), nombre, precio, descripcion, disponible: true });
+            syncAll('Corriente agregado');
+          }
+        });
+
+        el.querySelector('#cancel-edit-corr')?.addEventListener('click', () => {
+          editingCorrienteId = null;
+          renderAdminContent();
+        });
+
+        el.querySelectorAll('[data-toggle-corr]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const c = menuData.corrientes.find((i) => i.id === btn.dataset.toggleCorr);
+            if (c) {
+              c.disponible = !c.disponible;
+              syncAll(c.disponible ? 'Corriente disponible' : 'Corriente marcado agotado');
+            }
+          });
+        });
+
+        el.querySelectorAll('[data-edit-corr]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            editingCorrienteId = btn.dataset.editCorr;
+            renderAdminContent();
+          });
+        });
+
+        el.querySelectorAll('[data-del-corr]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            menuData.corrientes = menuData.corrientes.filter((i) => i.id !== btn.dataset.delCorr);
+            syncAll('Corriente eliminado');
+          });
+        });
+        return;
+      }
+
+      // --- PESTAÑA PROTEÍNAS ---
+      if (adminTab === 'proteinas') {
+        const editing = menuData.proteinas.find((p) => p.id === editingProtId);
+        el.innerHTML = `
+          <form id="form-prot" class="bg-surface rounded-2xl p-4 border border-borderWarm flex flex-col sm:flex-row gap-2.5">
+            <input id="prot-nombre" type="text" required placeholder="${editing ? 'Editar proteína' : 'Nueva proteína (ej: Mojarra frita)'}"
+              value="${editing ? escapeHtml(editing.nombre) : ''}"
+              class="flex-1 px-3.5 py-2 rounded-xl bg-cream border border-borderWarm text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30" />
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold transition">
+                ${editing ? 'Guardar cambios' : '+ Agregar proteína'}
+              </button>
+              ${editing ? `<button type="button" id="cancel-edit-prot" class="px-3 py-2 rounded-xl border border-borderWarm text-xs font-medium text-muted">Cancelar</button>` : ''}
+            </div>
+          </form>
+
+          <div class="space-y-2">
+            ${menuData.proteinas.length === 0 ? `<p class="text-xs text-muted text-center py-4">No hay proteínas registradas.</p>` : ''}
+            ${menuData.proteinas.map((prot) => `
+              <div class="bg-surface rounded-2xl px-4 py-3 border border-borderWarm flex items-center justify-between gap-2">
+                <span class="font-medium text-sm ${prot.disponible ? 'text-charcoal' : 'line-through text-muted'}">${escapeHtml(prot.nombre)}</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-toggle-prot="${prot.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition ${
+                    prot.disponible ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-red-50 text-red-700 border-red-200'
+                  }">${prot.disponible ? 'Disponible' : 'Agotada'}</button>
+                  <button type="button" data-edit-prot="${prot.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-cream border border-borderWarm text-charcoal hover:bg-borderWarm/50">Editar</button>
+                  <button type="button" data-del-prot="${prot.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100">Eliminar</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        el.querySelector('#form-prot').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nombre = document.getElementById('prot-nombre').value.trim();
+          if (!nombre) return;
+          if (editingProtId) {
+            const idx = menuData.proteinas.findIndex((p) => p.id === editingProtId);
+            if (idx > -1) menuData.proteinas[idx] = { ...menuData.proteinas[idx], nombre };
+            editingProtId = null;
+            syncAll('Proteína actualizada');
+          } else {
+            menuData.proteinas.push({ id: generateId('prot'), nombre, disponible: true });
+            syncAll('Proteína agregada');
+          }
+        });
+
+        el.querySelector('#cancel-edit-prot')?.addEventListener('click', () => {
+          editingProtId = null;
+          renderAdminContent();
+        });
+
+        el.querySelectorAll('[data-toggle-prot]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = menuData.proteinas.find((i) => i.id === btn.dataset.toggleProt);
+            if (p) {
+              p.disponible = !p.disponible;
+              syncAll(p.disponible ? 'Proteína disponible' : 'Proteína marcada agotada');
+            }
+          });
+        });
+
+        el.querySelectorAll('[data-edit-prot]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            editingProtId = btn.dataset.editProt;
+            renderAdminContent();
+          });
+        });
+
+        el.querySelectorAll('[data-del-prot]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            menuData.proteinas = menuData.proteinas.filter((i) => i.id !== btn.dataset.delProt);
+            syncAll('Proteína eliminada');
+          });
+        });
+        return;
+      }
+
+      // --- PESTAÑA TIPOS DE ARROZ ---
+      if (adminTab === 'arroces') {
+        const editing = menuData.arroces.find((a) => a.id === editingArrozId);
+        el.innerHTML = `
+          <form id="form-arroz" class="bg-surface rounded-2xl p-4 border border-borderWarm flex flex-col sm:flex-row gap-2.5">
+            <input id="arroz-nombre" type="text" required placeholder="${editing ? 'Editar tipo de arroz' : 'Nuevo tipo de arroz (ej: Arroz con fideo)'}"
+              value="${editing ? escapeHtml(editing.nombre) : ''}"
+              class="flex-1 px-3.5 py-2 rounded-xl bg-cream border border-borderWarm text-sm focus:outline-none focus:ring-2 focus:ring-terracotta/30" />
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold transition">
+                ${editing ? 'Guardar cambios' : '+ Agregar arroz'}
+              </button>
+              ${editing ? `<button type="button" id="cancel-edit-arroz" class="px-3 py-2 rounded-xl border border-borderWarm text-xs font-medium text-muted">Cancelar</button>` : ''}
+            </div>
+          </form>
+
+          <div class="space-y-2">
+            ${menuData.arroces.length === 0 ? `<p class="text-xs text-muted text-center py-4">No hay tipos de arroz registrados.</p>` : ''}
+            ${menuData.arroces.map((arroz) => `
+              <div class="bg-surface rounded-2xl px-4 py-3 border border-borderWarm flex items-center justify-between gap-2">
+                <span class="font-medium text-sm ${arroz.disponible ? 'text-charcoal' : 'line-through text-muted'}">${escapeHtml(arroz.nombre)}</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-toggle-arroz="${arroz.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition ${
+                    arroz.disponible ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-red-50 text-red-700 border-red-200'
+                  }">${arroz.disponible ? 'Disponible' : 'Agotado'}</button>
+                  <button type="button" data-edit-arroz="${arroz.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-cream border border-borderWarm text-charcoal hover:bg-borderWarm/50">Editar</button>
+                  <button type="button" data-del-arroz="${arroz.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-red-50 text-red-700 border border-red-200 hover:bg-red-100">Eliminar</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+
+        el.querySelector('#form-arroz').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nombre = document.getElementById('arroz-nombre').value.trim();
+          if (!nombre) return;
+          if (editingArrozId) {
+            const idx = menuData.arroces.findIndex((a) => a.id === editingArrozId);
+            if (idx > -1) menuData.arroces[idx] = { ...menuData.arroces[idx], nombre };
+            editingArrozId = null;
+            syncAll('Tipo de arroz actualizado');
+          } else {
+            menuData.arroces.push({ id: generateId('arroz'), nombre, disponible: true });
+            syncAll('Tipo de arroz agregado');
+          }
+        });
+
+        el.querySelector('#cancel-edit-arroz')?.addEventListener('click', () => {
+          editingArrozId = null;
+          renderAdminContent();
+        });
+
+        el.querySelectorAll('[data-toggle-arroz]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const a = menuData.arroces.find((i) => i.id === btn.dataset.toggleArroz);
+            if (a) {
+              a.disponible = !a.disponible;
+              syncAll(a.disponible ? 'Arroz disponible' : 'Arroz marcado agotado');
+            }
+          });
+        });
+
+        el.querySelectorAll('[data-edit-arroz]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            editingArrozId = btn.dataset.editArroz;
+            renderAdminContent();
+          });
+        });
+
+        el.querySelectorAll('[data-del-arroz]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            menuData.arroces = menuData.arroces.filter((i) => i.id !== btn.dataset.delArroz);
+            syncAll('Tipo de arroz eliminado');
+          });
+        });
+      }
+    };
+
+    /* ---------------------------------------------------------
+     * EXPORTAR ARCHIVO index.html CON LOS CAMBIOS INCRUSTADOS
+     * --------------------------------------------------------- */
+    const downloadUpdatedHtml = () => {
+      const clone = document.documentElement.cloneNode(true);
+      ['selection-modal', 'cart-modal', 'admin-modal', 'confirm-modal'].forEach((id) => {
+        const node = clone.querySelector(`#${id}`);
+        if (node) node.classList.add('hidden');
+      });
+      const dataScript = clone.querySelector('#embedded-menu-data');
+      if (dataScript) {
+        dataScript.textContent = '\n' + JSON.stringify(menuData, null, 2) + '\n  ';
+      }
+
+      const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('index.html descargado listo para subir');
+    };
+
+    /* ---------------------------------------------------------
+     * INICIALIZACIÓN
+     * --------------------------------------------------------- */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHeaderAndFooter();
+      renderCategoryTabs();
+      renderMenu();
+      updateCartUI();
+
+      // Modal obligatorio de proteína y/o tipo de arroz
+      document.getElementById('close-selection-btn').addEventListener('click', closeSelectionModal);
+      document.getElementById('selection-backdrop').addEventListener('click', closeSelectionModal);
+      document.getElementById('confirm-selection-btn').addEventListener('click', () => {
+        if (!pendingSelection) return;
+        const ricePart = selectedRice ? `Arroz: ${selectedRice}` : '';
+
+        if (pendingSelection.type === 'corriente') {
+          if (!selectedProtein) return;
+          const details = [`Proteína: ${selectedProtein}`, ricePart].filter(Boolean).join(' — ');
+          addItemToCart({
+            key: `${pendingSelection.item.id}::${selectedProtein}::${selectedRice || 'sin-arroz'}`,
+            baseNombre: pendingSelection.item.nombre,
+            nombre: `${pendingSelection.item.nombre} — ${details}`,
+            proteina: selectedProtein,
+            arroz: selectedRice || null,
+            esCorriente: true,
+            requiereArroz: true,
+            precio: pendingSelection.item.precio
+          });
+        } else if (pendingSelection.type === 'sopa-arroz') {
+          const riceText = selectedRice ? ` (${ricePart}, ensalada y guarapo)` : ' (con arroz, ensalada y guarapo)';
+          addItemToCart({
+            key: `${pendingSelection.item.id}::arroz::${selectedRice || 'sin-arroz'}`,
+            baseNombre: pendingSelection.item.nombre,
+            nombre: `${pendingSelection.item.nombre}${riceText}`,
+            proteina: null,
+            arroz: selectedRice || null,
+            esCorriente: false,
+            requiereArroz: menuData.arroces.some((a) => a.disponible),
+            precio: pendingSelection.item.precioArroz
+          });
+        }
+        closeSelectionModal();
+      });
+
+      // Carrito y formulario
+      document.getElementById('open-cart-btn').addEventListener('click', openCartModal);
+      document.getElementById('close-cart-btn').addEventListener('click', closeCartModal);
+      document.getElementById('cart-backdrop').addEventListener('click', closeCartModal);
+      document.getElementById('order-delivery-type').addEventListener('change', updateDeliveryFieldsUI);
+      document.getElementById('order-customer-name').addEventListener('input', hideValidationError);
+      document.getElementById('order-address').addEventListener('input', hideValidationError);
+      document.getElementById('send-whatsapp-btn').addEventListener('click', sendOrderToWhatsApp);
+      document.getElementById('clear-cart-btn').addEventListener('click', () => {
+        cart.clear();
+        updateCartUI();
+        renderMenu();
+        showToast('Pedido vaciado');
+      });
+
+      // Panel Admin
+      document.getElementById('open-admin-header-btn').addEventListener('click', openAdminModal);
+      document.getElementById('open-admin-footer-btn').addEventListener('click', openAdminModal);
+      document.getElementById('close-admin-btn').addEventListener('click', closeAdminModal);
+      document.getElementById('admin-backdrop').addEventListener('click', closeAdminModal);
+      document.getElementById('download-html-btn').addEventListener('click', downloadUpdatedHtml);
+
+      document.getElementById('reset-menu-btn').addEventListener('click', () => {
+        openConfirm(
+          'Restaurar menú original',
+          'Se volverán a cargar las sopas, corrientes, proteínas y tipos de arroz iniciales. ¿Deseas continuar?',
+          () => {
+            menuData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            editingSopaId = null;
+            editingCorrienteId = null;
+            editingProtId = null;
+            editingArrozId = null;
+            syncAll('Menú original restaurado');
+          }
+        );
+      });
+
+      // Confirmación personalizada
+      document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirm);
+      document.getElementById('confirm-backdrop').addEventListener('click', closeConfirm);
+      document.getElementById('confirm-accept-btn').addEventListener('click', () => {
+        if (typeof confirmCallback === 'function') confirmCallback();
+        closeConfirm();
+      });
+    });
+  </script>
+</body>
+</html>
